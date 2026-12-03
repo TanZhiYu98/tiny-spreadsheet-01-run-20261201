@@ -73,9 +73,9 @@ const FN={
 function rects(n,o){if(!Array.isArray(n))return;if(n[0]=='r'){o.push(n);return}for(let x of n)rects(x,o)}
 function deps(k){let rs=[];rects(cells[k].f,rs);let d=[];for(let j of fk){let c=j&31,r=j>>5;for(let q of rs)if(c>=q[1]&&c<=q[3]&&r>=q[2]&&r<=q[4]){d.push(j);break}}return d}
 const fmt=v=>v?.e?v.e:typeof v=='boolean'?v?'TRUE':'FALSE':typeof v=='string'?JSON.stringify(v):String(v||0);
-const IN=process.argv[2]||'/input',OUT=process.argv[3]||'/output';
-for(let id of readdirSync(IN).sort()){
- let text=readFileSync(IN+'/'+id+'/workbook.txt','utf8');
+const{MAKEFUN_INPUT_DIR:J='/input',MAKEFUN_OUTPUT_DIR:K='/output'}=process.env;
+for(let id of readdirSync(J).sort()){
+ let text=readFileSync(J+'/'+id+'/workbook.txt','utf8');
  cells=[];fk=[];
  for(let line of text.split('\n')){
   if(!line)continue;
@@ -87,6 +87,6 @@ for(let id of readdirSync(IN).sort()){
  for(let k of fk){let st=[...D[k]],s=[];while(st.length){let y=st.pop();if(y==k){cells[k].v=C;break}if(!s.includes(y)){s.push(y);st.push(...D[y])}}}
  let out='';
  for(let k of fk)out+=String.fromCharCode(64+(k&31))+(k>>5)+'\t'+fmt(get(k))+'\n';
- let o=OUT+'/'+id;
+ let o=K+'/'+id;
  mkdirSync(o,{recursive:true});
  writeFileSync(o+'/values.txt',out)}
